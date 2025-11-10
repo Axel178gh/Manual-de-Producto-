@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual de Producto - ChocoCao</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #f9f5f0 0%, #fff 50%, #f5e6d0 100%);
+      margin: 0;
+      color: #3e2a1b;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, #4b2e19, #6b4223);
+      color: #f7e9d0;
+      text-align: center;
+      padding: 30px 15px 60px;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+      clip-path: ellipse(100% 85% at 50% 15%);
+    }
+
+    header img {
+      width: 120px;
+      transition: transform 1s ease;
+      cursor: pointer;
+    }
+
+    header img:hover {
+      transform: rotate(360deg) scale(1.15);
+    }
+
+    h1 {
+      margin: 10px 0 0;
+      font-size: 34px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    main {
+      text-align: center;
+      padding: 60px 20px;
+      animation: aparecer 1s ease-in-out;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .intro {
+      max-width: 850px;
+      margin: 0 auto 40px;
+      font-size: 18px;
+      line-height: 1.8;
+      background: #fff8f0;
+      border-left: 5px solid #d6a04c;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .intro h2 {
+      color: #6b3e26;
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .intro p span {
+      color: #b9812e;
+      font-weight: 600;
+    }
+
+    iframe {
+      width: 90%;
+      height: 520px;
+      border: 2px solid #d6b98c;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      background-color: #fff;
+    }
+
+    .btn-descargar {
+      display: inline-block;
+      background: linear-gradient(135deg, #d6a04c, #b9812e);
+      color: white;
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-weight: bold;
+      margin-top: 25px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .btn-descargar:hover {
+      background: linear-gradient(135deg, #c48b36, #a46b22);
+      transform: scale(1.08);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    }
+
+    .beneficios {
+      margin: 60px auto;
+      max-width: 900px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #fffaf3;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 25px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+
+    .card h3 {
+      color: #6b3e26;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: #4b3a2d;
+    }
+
+    /* 🎥 Estilos para la sección de videos */
+    .videos {
+      text-align: center;
+      margin: 80px auto;
+      max-width: 1000px;
+      padding: 40px 20px;
+      background: #fff8f0;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    .videos h2 {
+      color: #6b3e26;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .videos p {
+      color: #4b3a2d;
+      font-size: 17px;
+      margin-bottom: 40px;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .video-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    .video-card h3 {
+      color: #b9812e;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .video-card iframe {
+      width: 100%;
+      height: 220px;
+      border-radius: 10px;
+      border: 2px solid #d6b98c;
+    }
+
+    footer {
+      background: linear-gradient(135deg, #4b2e19, #6b4223);
+      color: #f7e9d0;
+      text-align: center;
+      padding: 25px 0;
+      font-size: 14px;
+      letter-spacing: 1px;
+      margin-top: 50px;
+      box-shadow: 0 -3px 10px rgba(0,0,0,0.2);
+    }
+
+    .decor {
+      position: absolute;
+      width: 110px;
+      opacity: 0.1;
+      animation: flotar 6s infinite ease-in-out;
+    }
+
+    .decor:nth-child(1) { top: 18%; left: 5%; animation-delay: 0s; }
+    .decor:nth-child(2) { top: 30%; right: 8%; animation-delay: 2s; }
+    .decor:nth-child(3) { bottom: 15%; left: 15%; animation-delay: 4s; }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(8deg); }
+    }
+
+    @media (max-width: 600px) {
+      iframe { height: 400px; }
+      h1 { font-size: 26px; }
+      .intro { font-size: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="logo original.png" alt="Logo de ChocoCao" id="logo">
+    <h1>Manual de Producto</h1>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h2>Conoce la esencia ecuatoriana de <span>ChocoCao</span></h2>
+      <p>En <strong>ChocoCao</strong> creemos que el verdadero sabor nace del corazón del cacao. Nuestro manual está diseñado para sumergirte en la esencia de nuestra marca: <span>calidad artesanal, sabor auténtico y amor por la tradición</span>.</p>
+      <p>Aquí encontrarás la historia que inspira a ChocoCao, los detalles de nuestro empaque, los valores que nos representan y la identidad visual que nos hace únicos.</p>
+      <p><em>Explora, descubre y disfruta cada rincón de este manual hecho con pasión chocolatera 🍫.</em></p>
+    </div>
+
+    <iframe src="Manual_ChocoCao.pdf" title="Manual de Producto"></iframe>
+
+    <a href="Manual_ChocoCao.pdf" download="Manual_ChocoCao.pdf" class="btn-descargar">
+      📥 Descargar Manual de Producto (PDF)
+    </a>
+
+    <section class="beneficios">
+      <div class="card">
+        <h3>✨ Inspiración Artesanal</h3>
+        <p>Elaborado con procesos tradicionales que respetan la pureza del cacao y resaltan su aroma natural.</p>
+      </div>
+      <div class="card">
+        <h3>🍫 Calidad Garantizada</h3>
+        <p>Cada barra de ChocoCao combina ingredientes seleccionados para ofrecer una experiencia inigualable.</p>
+      </div>
+      <div class="card">
+        <h3>🌿 Compromiso Sostenible</h3>
+        <p>Apoyamos prácticas responsables con el medio ambiente y productores locales de cacao.</p>
+      </div>
+      <div class="card">
+        <h3>💛 Identidad Visual</h3>
+        <p>Descubre cómo los colores, el logo y el diseño reflejan el alma cálida y elegante de nuestra marca.</p>
+      </div>
+    </section>
+
+    <!-- 🎥 Sección de Videos -->
+    <section class="videos">
+      <h2>🎥 Videos Promocional y Institucional</h2>
+      <p>Descubre más sobre la historia, el proceso y la pasión que hay detrás de <strong>ChocoCao</strong>.</p>
+
+      <div class="video-grid">
+        <div class="video-card">
+          <h3>🍫 Video Promocional</h3>
+         <div style="padding:177.82% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/1135191903?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Promocionando el producto"></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>
+        </div>
+
+        <div class="video-card">
+          <h3>🏭 Presentacion General de la Marca</h3>
+         <div style="padding:177.78% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/1135194788?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Presentacion General de la marca y el manual y algunos detalles de el producto"></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>
+        </div>
+
+        <div class="video-card">
+          <h3>🌱 Compromiso con los Agricultores</h3>
+         <div style="padding:180% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/1135191940?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="APLICACIÓN DEL PRODUCTO Y DISEÑO DE PRESENTACIÓN"></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2025 ChocoCao | El sabor que endulza tu día 🍫
+  </footer>
+
+  <img src="logo original.png" class="decor" alt="decoración 1">
+  <img src="logo original.png" class="decor" alt="decoración 2">
+  <img src="logo original.png" class="decor" alt="decoración 3">
+
+</body>
+</html>
